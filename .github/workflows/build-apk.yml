@@ -18,8 +18,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Extract Android project
@@ -42,7 +40,7 @@ jobs:
               exit 1
             fi
             PROJECT_DIR="$(dirname "$SETTINGS")"
-            cd "$PROJECT_DIR"
+            cd "$(dirname "$SETTINGS")"
             gradle assembleDebug --no-daemon
           fi
           cd "$GITHUB_WORKSPACE"
@@ -59,3 +57,4 @@ jobs:
           name: RANKED-Android-APK
           path: apk-output/*.apk
           if-no-files-found: error
+          
